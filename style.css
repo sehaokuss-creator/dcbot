@@ -1,0 +1,587 @@
+:root {
+    /* Color Palette - Premium Dark Theme */
+    --bg-main: #313338; /* Discord dark main */
+    --bg-panel: #2b2d31; /* Discord sidebar */
+    --bg-card: #1e1f22; /* Discord server list */
+    --bg-hover: #35373c;
+    --bg-message-hover: #2e3035;
+    
+    --primary: #5865F2; /* Discord Blurple */
+    --primary-hover: #4752C4;
+    --success: #3ba55c;
+    --danger: #ed4245;
+    
+    --text-main: #dbdee1;
+    --text-muted: #949ba4;
+    
+    --border-color: rgba(255, 255, 255, 0.06);
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- LOGIN SCREEN --- */
+#login-screen {
+    justify-content: center;
+    align-items: center;
+    background: url('https://theme.zdassets.com/theme_assets/678183/b7e9dce75f9edb23504e13b4699e208f28dacb2b.jpg') center/cover no-repeat;
+}
+
+#login-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+}
+
+.login-card {
+    background: var(--bg-main);
+    padding: 32px;
+    border-radius: 5px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    animation: slideUp 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.logo-container {
+    margin-bottom: 24px;
+}
+
+.discord-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.login-card h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-card);
+    border: none;
+    border-radius: 3px;
+    color: var(--text-main);
+    font-size: 16px;
+    outline: none;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+.error-msg {
+    color: var(--danger) !important;
+    font-size: 13px !important;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.security-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* --- DASHBOARD SCREEN --- */
+#dashboard-screen {
+    flex-direction: row;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.sidebar-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.server-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.server-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 2px;
+    gap: 12px;
+}
+
+.server-item:hover {
+    background: rgba(78, 80, 88, 0.3);
+}
+
+.server-item.active {
+    background: rgba(78, 80, 88, 0.6);
+    color: white;
+}
+
+.server-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.server-name {
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* User Profile in Sidebar */
+.user-profile {
+    padding: 8px;
+    background: #232428;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-profile .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.text-btn:hover {
+    text-decoration: underline;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main);
+}
+
+.content-header {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.content-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.status {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status.connected::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.content-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Channels Panel */
+.channels-panel {
+    width: 240px;
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    padding: 16px;
+}
+
+.panel-header h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.channel-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 8px;
+}
+
+.channel-item {
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.channel-item::before {
+    content: '#';
+    margin-right: 6px;
+    font-size: 18px;
+    opacity: 0.5;
+}
+
+.channel-item:hover {
+    background: rgba(78, 80, 88, 0.3);
+    color: var(--text-main);
+}
+
+.channel-item.active {
+    background: rgba(78, 80, 88, 0.6);
+    color: #fff;
+}
+
+/* Chat Area */
+.action-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main);
+    min-width: 0;
+    min-height: 0;
+}
+
+.chat-header {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hash-icon {
+    font-size: 24px;
+    color: var(--text-muted);
+    margin-right: 8px;
+}
+
+.chat-header h3 {
+    font-size: 16px;
+    color: #fff;
+    text-transform: none;
+}
+
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Added to prevent child from overflowing parent */
+    min-height: 0; /* Important for flex child to be scrollable */
+}
+
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* Important for flex child */
+}
+
+/* Chat Message Styling */
+.message {
+    display: flex;
+    padding: 4px 16px 4px 72px;
+    position: relative;
+    margin-top: 17px;
+}
+
+.message:hover {
+    background: var(--bg-message-hover);
+}
+
+.message-avatar {
+    position: absolute;
+    left: 16px;
+    top: 2px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.message-header {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 2px;
+}
+
+.message-author {
+    font-weight: 500;
+    font-size: 16px;
+    color: #fff;
+    margin-right: 8px;
+}
+
+.message-bot-tag {
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-right: 8px;
+    text-transform: uppercase;
+}
+
+.message-timestamp {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.message-content {
+    font-size: 15px;
+    line-height: 1.375rem;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Message Input */
+#message-form {
+    padding: 0 16px 24px;
+    flex-shrink: 0;
+}
+
+.message-input-wrapper {
+    background: #383a40;
+    border-radius: 8px;
+    display: flex;
+    padding: 0 16px;
+}
+
+.message-input-wrapper input {
+    background: transparent;
+    border: none;
+    width: 100%;
+    padding: 11px 0;
+    color: var(--text-main);
+    font-size: 15px;
+}
+
+.message-input-wrapper input:focus {
+    outline: none;
+}
+
+.empty-state {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px;
+    font-style: italic;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Voice Area */
+.voice-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.voice-controls {
+    text-align: center;
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.voice-icon-large {
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.voice-controls h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.voice-controls p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.voice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.success-btn {
+    background: var(--success);
+}
+.success-btn:hover {
+    background: #328f4e;
+}
+.danger-btn {
+    background: var(--danger);
+}
+.danger-btn:hover {
+    background: #d43a3d;
+}
+
+.status-msg {
+    margin-top: 16px;
+    font-size: 13px !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-panel);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: #1a1b1e;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #111214;
+}

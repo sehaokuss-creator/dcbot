@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Bot Kontrol Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Socket.io İstemcisi -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-card">
+            <div class="logo-container">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Discord Logo" class="discord-logo">
+            </div>
+            <h1>Bot Kontrol Paneli</h1>
+            <p>Botunuzu yönetmek için token giriniz.</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="password" id="bot-token" placeholder="Bot Token..." required autocomplete="off">
+                </div>
+                <button type="submit" class="primary-btn" id="login-btn">Giriş Yap</button>
+                <p id="login-error" class="error-msg"></p>
+            </form>
+            <div class="security-note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6"/><path d="M11 16v-3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+                Tokeniniz sadece bilgisayarınızda işlenir, güvendedir.
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        <!-- Sidebar (Servers) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Sunucular</h2>
+            </div>
+            <div class="server-list" id="server-list">
+                <!-- Servers will be listed here -->
+            </div>
+            <div class="user-profile">
+                <img src="" alt="Bot Avatar" id="bot-avatar" class="avatar">
+                <div class="user-info">
+                    <span id="bot-username" class="username">Bot Name</span>
+                    <button id="logout-btn" class="text-btn">Çıkış Yap</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h2 id="selected-server-name">Sunucu Seçin</h2>
+                <div class="header-actions">
+                    <span id="connection-status" class="status connected">Bağlı</span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Channels Panel -->
+                <div class="channels-panel">
+                    <div class="panel-header">
+                        <h3>Metin Kanalları</h3>
+                    </div>
+                    <div class="channel-list" id="channel-list">
+                        <div class="empty-state">Sol menüden bir sunucu seçin.</div>
+                        <!-- Channels will be listed here -->
+                    </div>
+                </div>
+
+                <!-- Chat/Action Panel -->
+                <div class="action-panel">
+                    <div class="panel-header chat-header">
+                        <span class="hash-icon" id="channel-icon">#</span>
+                        <h3 id="selected-channel-name">Kanal Seçin</h3>
+                    </div>
+                    
+                    <div class="chat-area" id="chat-area">
+                        <div id="chat-empty-state" class="empty-state">Mesajları görmek ve yazmak için bir kanal seçin.</div>
+                        
+                        <!-- Messages List -->
+                        <div id="messages-container" class="messages-container hidden">
+                            <!-- Messages will be populated here -->
+                        </div>
+
+                        <!-- Message Form -->
+                        <form id="message-form" class="hidden">
+                            <div class="message-input-wrapper">
+                                <input type="text" id="message-content" placeholder="Mesajınızı yazın..." autocomplete="off">
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Voice Area -->
+                    <div class="voice-area hidden" id="voice-area">
+                        <div class="voice-controls">
+                            <div class="voice-icon-large">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                            </div>
+                            <h3>Ses Kanalı</h3>
+                            <p>Botunuzun bu ses kanalına girmesini veya çıkmasını sağlayabilirsiniz.</p>
+                            <div class="voice-buttons">
+                                <button id="btn-voice-join" class="primary-btn success-btn">Kanala Katıl</button>
+                                <button id="btn-voice-leave" class="primary-btn danger-btn hidden">Kanaldan Ayrıl</button>
+                            </div>
+                            <p id="voice-status" class="status-msg"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
