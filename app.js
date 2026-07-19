@@ -1,15 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // API URL
-    // Eğer site bilgisayarda çalışıyorsa localhost'a, Vercel'de çalışıyorsa Render'a bağlanır.
-    // DİKKAT: Render'da botunuzu kurduktan sonra aşağıdaki "https://RENDER_LINKINIZ_BURAYA_GELECEK.onrender.com" kısmını SİLİP kendi linkinizi yazın.
-    const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-        ? 'http://localhost:3000' 
-        : 'https://RENDER_LINKINIZ_BURAYA_GELECEK.onrender.com';
-        
-    const API_BASE = `${BACKEND_URL}/api`;
+    // API URL - Doğrudan Vercel API'sine bağlanır
+    const API_BASE = '/api';
     
-    // Socket.io
-    const socket = io(BACKEND_URL);
+    // Socket.io - Vercel Serverless WebSocket desteklemez ancak Polling ile çalışmayı dener
+    const socket = io();
 
     // State
     let currentGuildId = null;
